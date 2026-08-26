@@ -19,7 +19,7 @@ body {
 
 .game-board {
   background: #1e1e1e;
-  padding: 30px;
+  padding: 30px 50px 50px 50px;
   border-radius: 15px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
   text-align: center;
@@ -28,28 +28,122 @@ body {
 .status {
   font-size: 22px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
   color: white;
 }
 
-/* Tabuleiro */
+/* Empilhamento 3D real: perspectiva + rotação em X deita os tabuleiros
+   na horizontal (como uma mesa vista em ângulo), cada nível deslocado
+   lateralmente e em profundidade, imitando a peça física da referência */
+.cena-3d {
+  perspective: 900px;
+  perspective-origin: 50% 15%;
+  padding: 30px 0 20px 0;
+}
+
+.cubo-3d {
+  position: relative;
+  width: 260px;
+  height: 400px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transform: rotateX(62deg);
+}
+
+.camada {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.camada-0 {
+  transform: translate3d(calc(-50% - 70px), calc(-50% + 90px), -120px);
+}
+
+.camada-1 {
+  transform: translate3d(-50%, -50%, 0px);
+}
+
+.camada-2 {
+  transform: translate3d(calc(-50% + 70px), calc(-50% - 90px), 120px);
+}
+
+.camada-label {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: normal;
+  color: #ccc;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transform: rotateX(-62deg);
+  transform-origin: center bottom;
+}
+
+/* Tabuleiro individual (3x3) — placa horizontal de acrílico */
+.tabuleiro-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  grid-template-rows: repeat(3, 62px);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 60px 50px -20px rgba(0, 0, 0, 0.7);
+}
+
 .square {
-  width: 80px;
-  height: 80px;
-  margin: 4px;
+  width: 62px;
+  height: 62px;
   border: none;
-  border-radius: 10px;
-  background: #2b2b2b;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
-  font-size: 36px;
+  font-size: 26px;
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
 }
 
 .square:hover {
-  background: #3a3a3a;
-  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.square-vencedor {
+  background: #c8102e;
+  border-color: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 16px rgba(200, 16, 46, 0.9);
+}
+
+.btn-reiniciar {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reiniciar:hover {
+  background: #555;
+}
+
+.move-atual button,
+button.move-atual {
+  font-weight: bold;
+  color: #ffd54a;
 }
 
 /* Histórico */
